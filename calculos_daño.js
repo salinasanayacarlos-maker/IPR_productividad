@@ -1,4 +1,3 @@
-
 // =====================================================
 // PRODUCTIVIDAD DE POZOS - CINCO MÉTODOS IPR
 // Archivo: calculos_daño.js
@@ -493,23 +492,23 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       points.push({
-        x: p,
-        y: Math.max(0, q)
+        x: Math.max(0, q),
+        y: p
       });
     }
 
     drawXY(
       canvasId,
       points,
-      "Presión de fondo fluyendo, pwf (psi)",
       "Gasto de aceite, qo (bpd)",
-      maxP,
+      "Presión de fondo fluyendo, pwf (psi)",
       maxQ,
+      maxP,
       {
         testPoint: result.qo !== undefined
           ? {
-              x: result.pwf,
-              y: result.qo
+              x: result.qo,
+              y: result.pwf
             }
           : null
       }
