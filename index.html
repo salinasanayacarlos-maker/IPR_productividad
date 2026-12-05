@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Sistema académico para el cálculo y análisis de curvas IPR en pozos petroleros.">
   <title>IPR | Ingeniería Petrolera UNAM</title>
-
+ 
   <link rel="stylesheet" href="formato2.css">
-
+ 
   <script>
     window.MathJax = {
       tex: {
@@ -17,14 +17,14 @@
       chtml: { scale: 1.05 }
     };
   </script>
-
+ 
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script defer src="calculos_daño.js"></script>
 </head>
-
+ 
 <body>
-
+ 
 <header class="site-header">
   <div class="brand">
     <div class="brand-mark">UNAM</div>
@@ -33,14 +33,14 @@
       <span>INGENIERÍA PETROLERA</span>
     </div>
   </div>
-
+ 
   <div class="header-title">
     <span class="header-overline">HERRAMIENTA ACADÉMICA</span>
     <h1>ANÁLISIS DE PRODUCTIVIDAD DE POZOS</h1>
     <p>Cálculo del comportamiento de afluencia · Curvas IPR</p>
   </div>
 </header>
-
+ 
 <nav class="menu" aria-label="Navegación principal">
   <button class="nav-btn active" data-section="inicio">Inicio</button>
   <button class="nav-btn" data-section="radial">Flujo radial</button>
@@ -51,13 +51,13 @@
   <button class="nav-btn" data-section="teoria">Fundamentos</button>
   <button class="nav-btn" data-section="ejemplos">Ejemplos</button>
 </nav>
-
+ 
 <main>
-
+ 
 <!-- INICIO -->
-
+ 
 <section id="inicio" class="seccion active">
-
+ 
   <div class="hero">
     <div class="hero-content">
       <span class="eyebrow">PRODUCTIVIDAD DE POZOS · UNAM</span>
@@ -67,12 +67,12 @@
         el comportamiento de producción de pozos petroleros mediante
         cinco métodos de evaluación IPR.
       </p>
-
+ 
       <button class="btn btn-gold" data-go="radial">
         Comenzar análisis
       </button>
     </div>
-
+ 
     <div class="hero-symbol">
       <div class="symbol-circle">
         <span>IPR</span>
@@ -80,15 +80,15 @@
       </div>
     </div>
   </div>
-
+ 
   <div class="section-title">
     <span class="eyebrow">HERRAMIENTAS DISPONIBLES</span>
     <h2>Métodos de cálculo</h2>
     <p>Selecciona el procedimiento que deseas utilizar.</p>
   </div>
-
+ 
   <div class="method-grid">
-
+ 
     <article class="method-card" data-go="radial">
       <span class="method-number">01</span>
       <div class="method-icon">R</div>
@@ -99,7 +99,7 @@
       </p>
       <span class="card-link">Acceder al método →</span>
     </article>
-
+ 
     <article class="method-card" data-go="vogel">
       <span class="method-number">02</span>
       <div class="method-icon">V</div>
@@ -110,7 +110,7 @@
       </p>
       <span class="card-link">Acceder al método →</span>
     </article>
-
+ 
     <article class="method-card" data-go="generalizado">
       <span class="method-number">03</span>
       <div class="method-icon">VG</div>
@@ -121,7 +121,7 @@
       </p>
       <span class="card-link">Acceder al método →</span>
     </article>
-
+ 
     <article class="method-card" data-go="standing">
       <span class="method-number">04</span>
       <div class="method-icon">S</div>
@@ -132,7 +132,7 @@
       </p>
       <span class="card-link">Acceder al método →</span>
     </article>
-
+ 
     <article class="method-card" data-go="jbg">
       <span class="method-number">05</span>
       <div class="method-icon">JBG</div>
@@ -143,9 +143,9 @@
       </p>
       <span class="card-link">Acceder al método →</span>
     </article>
-
+ 
   </div>
-
+ 
   <div class="info-strip">
     <div>
       <strong>05</strong>
@@ -160,13 +160,13 @@
       <span>Facultad de Ingeniería</span>
     </div>
   </div>
-
+ 
 </section>
-
+ 
 <!-- FLUJO RADIAL -->
-
+ 
 <section id="radial" class="seccion">
-
+ 
   <div class="page-intro">
     <span class="eyebrow">MÉTODO 01</span>
     <h2>Flujo radial en régimen estacionario</h2>
@@ -175,76 +175,76 @@
       de las propiedades del yacimiento.
     </p>
   </div>
-
+ 
   <div class="calculator-layout">
-
+ 
     <div class="panel">
       <div class="panel-heading">
         <h3>Parámetros del yacimiento</h3>
         <span class="step-label">ENTRADA DE DATOS</span>
       </div>
-
+ 
       <form id="radialForm">
-
+ 
         <div class="input-grid">
           <label>Presión del yacimiento, pe
             <span>psi</span>
             <input id="rd_pe" type="number" min="0" step="any" value="3000" required>
           </label>
-
+ 
           <label>Permeabilidad efectiva, ko
             <span>mD</span>
             <input id="rd_k" type="number" min="0" step="any" value="100" required>
           </label>
-
+ 
           <label>Espesor, h
             <span>ft</span>
             <input id="rd_h" type="number" min="0" step="any" value="50" required>
           </label>
-
+ 
           <label>Factor volumétrico, Bo
             <span>bbl/STB</span>
             <input id="rd_bo" type="number" min="0" step="any" value="1.2" required>
           </label>
-
+ 
           <label>Viscosidad, μo
             <span>cp</span>
             <input id="rd_mu" type="number" min="0" step="any" value="2" required>
           </label>
-
+ 
           <label>Radio de drene, re
             <span>ft</span>
             <input id="rd_re" type="number" min="0" step="any" value="1000" required>
           </label>
-
+ 
           <label>Radio del pozo, rw
             <span>ft</span>
             <input id="rd_rw" type="number" min="0" step="any" value="0.35" required>
           </label>
-
+ 
           <label>Factor de daño, S
             <span>Adimensional</span>
             <input id="rd_s" type="number" step="any" value="0" required>
           </label>
         </div>
-
+ 
         <div class="form-actions">
           <button class="btn btn-primary" type="submit">Calcular</button>
           <button class="btn btn-light" type="reset">Restablecer</button>
         </div>
-
+ 
         <p class="form-error" id="rd_error"></p>
       </form>
     </div>
-
+ 
     <div class="panel result-panel">
       <h3>Resultados del cálculo</h3>
-
+ 
       <div id="rd_empty" class="empty-state">
         Introduce los parámetros del yacimiento para obtener
         el índice de productividad y el potencial de producción.
       </div>
-
+ 
       <div id="rd_results" hidden>
         <div class="result-grid">
           <div class="result-box">
@@ -252,21 +252,21 @@
             <strong id="rd_j">—</strong>
             <small>bpd/psi</small>
           </div>
-
+ 
           <div class="result-box">
             <span>Gasto máximo, qmax</span>
             <strong id="rd_qmax">—</strong>
             <small>bpd</small>
           </div>
         </div>
-
+ 
         <h4>Procedimiento</h4>
         <ol id="rd_steps" class="steps"></ol>
       </div>
     </div>
-
+ 
   </div>
-
+ 
   <div class="panel chart-panel">
     <div class="panel-heading">
       <div>
@@ -275,62 +275,62 @@
       </div>
       <span class="unit-tag">bpd · psi</span>
     </div>
-
+ 
     <div class="chart-container">
       <canvas id="rd_chart"></canvas>
     </div>
   </div>
-
+ 
 </section>
-
+ 
 <!-- VOGEL -->
-
+ 
 <section id="vogel" class="seccion">
-
+ 
   <div class="page-intro">
     <span class="eyebrow">MÉTODO 02</span>
     <h2>Método de Vogel</h2>
     <p>Construcción de la curva IPR para yacimientos de aceite saturado.</p>
   </div>
-
+ 
   <div class="calculator-layout">
-
+ 
     <div class="panel">
       <h3>Datos de producción</h3>
-
+ 
       <form id="vogelForm">
-
+ 
         <label>Gasto de aceite, qo
           <span>bpd</span>
           <input id="vg_q" type="number" min="0" step="any" value="650" required>
         </label>
-
+ 
         <label>Presión de fondo fluyendo, pwf
           <span>psi</span>
           <input id="vg_pwf" type="number" min="0" step="any" value="2000" required>
         </label>
-
+ 
         <label>Presión media del yacimiento, pR
           <span>psi</span>
           <input id="vg_pr" type="number" min="0" step="any" value="2500" required>
         </label>
-
+ 
         <div class="form-actions">
           <button class="btn btn-primary" type="submit">Calcular Vogel</button>
           <button class="btn btn-light" type="reset">Restablecer</button>
         </div>
-
+ 
         <p class="form-error" id="vg_error"></p>
       </form>
     </div>
-
+ 
     <div class="panel result-panel">
       <h3>Resultados</h3>
-
+ 
       <div id="vg_empty" class="empty-state">
         Los resultados aparecerán después de realizar el cálculo.
       </div>
-
+ 
       <div id="vg_results" hidden>
         <div class="result-grid">
           <div class="result-box">
@@ -338,21 +338,21 @@
             <strong id="vg_qmax">—</strong>
             <small>bpd</small>
           </div>
-
+ 
           <div class="result-box">
             <span>Índice de productividad aparente</span>
             <strong id="vg_j">—</strong>
             <small>bpd/psi</small>
           </div>
         </div>
-
+ 
         <h4>Procedimiento</h4>
         <ol id="vg_steps" class="steps"></ol>
       </div>
     </div>
-
+ 
   </div>
-
+ 
   <div class="panel chart-panel">
     <div class="panel-heading">
       <div>
@@ -361,18 +361,18 @@
       </div>
       <span class="unit-tag">bpd · psi</span>
     </div>
-
+ 
     <div class="chart-container">
       <canvas id="vg_chart"></canvas>
     </div>
   </div>
-
+ 
 </section>
-
+ 
 <!-- VOGEL GENERALIZADO -->
-
+ 
 <section id="generalizado" class="seccion">
-
+ 
   <div class="page-intro">
     <span class="eyebrow">MÉTODO 03</span>
     <h2>Vogel generalizado</h2>
@@ -381,7 +381,7 @@
       y la condición de la prueba de producción.
     </p>
   </div>
-
+ 
   <div class="formula-card">
     <span class="formula-label">SELECCIÓN DEL CASO</span>
     <p>
@@ -399,7 +399,7 @@
       </div>
     </div>
   </div>
-
+ 
   <div class="panel">
     <h3>Condición de la prueba</h3>
     <div class="case-selector">
@@ -410,7 +410,7 @@
           <small>Prueba con pwf ≥ pb</small>
         </span>
       </label>
-
+ 
       <label class="radio-card">
         <input type="radio" name="gen_case" value="B">
         <span>
@@ -420,51 +420,51 @@
       </label>
     </div>
   </div>
-
+ 
   <div class="calculator-layout">
-
+ 
     <div class="panel">
       <h3>Datos de producción</h3>
-
+ 
       <form id="genForm">
-
+ 
         <label>Gasto de aceite, qo
           <span>bpd</span>
           <input id="gn_q" type="number" min="0" step="any" value="650" required>
         </label>
-
+ 
         <label>Presión de fondo fluyendo, pwf
           <span>psi</span>
           <input id="gn_pwf" type="number" min="0" step="any" value="2000" required>
         </label>
-
+ 
         <label>Presión media del yacimiento, pR
           <span>psi</span>
           <input id="gn_pr" type="number" min="0" step="any" value="3000" required>
         </label>
-
+ 
         <label>Presión de burbuja, pb
           <span>psi</span>
           <input id="gn_pb" type="number" min="0" step="any" value="1800" required>
         </label>
-
+ 
         <div class="form-actions">
           <button class="btn btn-primary" type="submit">Calcular método</button>
           <button class="btn btn-light" type="reset">Restablecer</button>
         </div>
-
+ 
         <p class="form-error" id="gn_error"></p>
       </form>
     </div>
-
+ 
     <div class="panel result-panel">
       <h3>Resultados</h3>
-
+ 
       <div id="gn_empty" class="empty-state">
         Introduce los datos de producción para calcular
         los parámetros del método generalizado.
       </div>
-
+ 
       <div id="gn_results" hidden>
         <div class="result-grid">
           <div class="result-box">
@@ -472,33 +472,33 @@
             <strong id="gn_j">—</strong>
             <small>bpd/psi</small>
           </div>
-
+ 
           <div class="result-box">
             <span>Gasto a presión de burbuja, qb</span>
             <strong id="gn_qb">—</strong>
             <small>bpd</small>
           </div>
-
+ 
           <div class="result-box">
             <span>Parámetro qc</span>
             <strong id="gn_qc">—</strong>
             <small>bpd</small>
           </div>
-
+ 
           <div class="result-box">
             <span>Gasto máximo</span>
             <strong id="gn_qmax">—</strong>
             <small>bpd</small>
           </div>
         </div>
-
+ 
         <h4>Procedimiento</h4>
         <ol id="gn_steps" class="steps"></ol>
       </div>
     </div>
-
+ 
   </div>
-
+ 
   <div class="panel chart-panel">
     <div class="panel-heading">
       <div>
@@ -507,18 +507,18 @@
       </div>
       <span class="unit-tag">bpd · psi</span>
     </div>
-
+ 
     <div class="chart-container">
       <canvas id="gn_chart"></canvas>
     </div>
   </div>
-
+ 
 </section>
-
+ 
 <!-- STANDING -->
-
+ 
 <section id="standing" class="seccion">
-
+ 
   <div class="page-intro">
     <span class="eyebrow">MÉTODO 04</span>
     <h2>Método de Standing</h2>
@@ -527,50 +527,50 @@
       la eficiencia de flujo.
     </p>
   </div>
-
+ 
   <div class="calculator-layout">
-
+ 
     <div class="panel">
       <h3>Datos de producción</h3>
-
+ 
       <form id="standingForm">
-
+ 
         <label>Gasto de aceite, qo
           <span>bpd</span>
           <input id="st_q" type="number" min="0" step="any" value="800" required>
         </label>
-
+ 
         <label>Presión de fondo fluyendo, pwf
           <span>psi</span>
           <input id="st_pwf" type="number" min="0" step="any" value="2000" required>
         </label>
-
+ 
         <label>Presión media del yacimiento, pR
           <span>psi</span>
           <input id="st_pr" type="number" min="0" step="any" value="3000" required>
         </label>
-
+ 
         <label>Eficiencia de flujo, EF
           <span>Adimensional</span>
           <input id="st_ef" type="number" min="0" step="any" value="0.6" required>
         </label>
-
+ 
         <div class="form-actions">
           <button class="btn btn-primary" type="submit">Calcular Standing</button>
           <button class="btn btn-light" type="reset">Restablecer</button>
         </div>
-
+ 
         <p class="form-error" id="st_error"></p>
       </form>
     </div>
-
+ 
     <div class="panel result-panel">
       <h3>Resultados</h3>
-
+ 
       <div id="st_empty" class="empty-state">
         Los resultados del método aparecerán después del cálculo.
       </div>
-
+ 
       <div id="st_results" hidden>
         <div class="result-grid">
           <div class="result-box">
@@ -578,27 +578,27 @@
             <strong id="st_pprime">—</strong>
             <small>psi</small>
           </div>
-
+ 
           <div class="result-box">
             <span>Potencial con EF = 1</span>
             <strong id="st_qmax1">—</strong>
             <small>bpd</small>
           </div>
-
+ 
           <div class="result-box">
             <span>Potencial con EF</span>
             <strong id="st_qmaxef">—</strong>
             <small>bpd</small>
           </div>
         </div>
-
+ 
         <h4>Procedimiento</h4>
         <ol id="st_steps" class="steps"></ol>
       </div>
     </div>
-
+ 
   </div>
-
+ 
   <div class="panel chart-panel">
     <div class="panel-heading">
       <div>
@@ -607,18 +607,18 @@
       </div>
       <span class="unit-tag">bpd · psi</span>
     </div>
-
+ 
     <div class="chart-container">
       <canvas id="st_chart"></canvas>
     </div>
   </div>
-
+ 
 </section>
-
+ 
 <!-- JONES, BLOUNT Y GLAZE -->
-
+ 
 <section id="jbg" class="seccion">
-
+ 
   <div class="page-intro">
     <span class="eyebrow">MÉTODO 05</span>
     <h2>Jones, Blount y Glaze</h2>
@@ -627,19 +627,19 @@
       y el gasto de producción mediante regresión lineal.
     </p>
   </div>
-
+ 
   <div class="calculator-layout">
-
+ 
     <div class="panel">
       <h3>Datos de producción</h3>
-
+ 
       <form id="jbgForm">
-
+ 
         <label>Presión estática, pws
           <span>psi</span>
           <input id="jbg_pws" type="number" min="0" step="any" value="4500" required>
         </label>
-
+ 
         <label>Pruebas de presión y producción
           <span>Gasto (bpd), presión fluyendo (psi)</span>
           <textarea id="jbg_data" rows="7" required spellcheck="false">550,4474
@@ -647,29 +647,29 @@
 750,4459
 820,4452</textarea>
         </label>
-
+ 
         <p class="help">
           Introduce un par de valores por renglón,
           separados por coma. Se requieren al menos dos pruebas.
         </p>
-
+ 
         <div class="form-actions">
           <button class="btn btn-primary" type="submit">Calcular JBG</button>
           <button class="btn btn-light" type="reset">Restablecer</button>
         </div>
-
+ 
         <p class="form-error" id="jbg_error"></p>
       </form>
     </div>
-
+ 
     <div class="panel result-panel">
       <h3>Resultados del análisis</h3>
-
+ 
       <div id="jbg_empty" class="empty-state">
         Introduce los datos de las pruebas para realizar
         el ajuste lineal.
       </div>
-
+ 
       <div id="jbg_results" hidden>
         <div class="result-grid">
           <div class="result-box">
@@ -677,1049 +677,35 @@
             <strong id="jbg_a">—</strong>
             <small>Coeficiente</small>
           </div>
-
+ 
           <div class="result-box">
             <span>Ordenada, b</span>
             <strong id="jbg_b">—</strong>
             <small>Coeficiente</small>
           </div>
-
+ 
           <div class="result-box">
             <span>Gasto máximo</span>
             <strong id="jbg_qmax">—</strong>
             <small>bpd</small>
           </div>
-
+ 
           <div class="result-box">
             <span>Parámetro b'</span>
             <strong id="jbg_bp">—</strong>
             <small>Coeficiente</small>
           </div>
-
+ 
           <div class="result-box">
             <span>Relación b'/b</span>
             <strong id="jbg_ratio">—</strong>
             <small>Adimensional</small>
           </div>
         </div>
-
-        <h4>Procedimiento</h4>
-        <ol id="jbg_steps" class="steps"></ol>
-
-        <h4>Tabla de datos transformados</h4>
-
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Prueba</th>
-                <th>q (bpd)</th>
-                <th>Δp (psi)</th>
-                <th>Δp/q</th>
-              </tr>
-            </thead>
-            <tbody id="jbg_table"></tbody>
-          </table>
+ 
+        <div class="formula-card">
+          <span class="formula-label">DIAGNÓSTICO DEL POZO</span>
+          <p id="jbg_diag"></p>
         </div>
-
-      </div>
-    </div>
-
-  </div>
-
-  <div class="panel chart-panel">
-    <div class="panel-heading">
-      <div>
-        <h3>Recta de Jones, Blount y Glaze</h3>
-        <p class="muted">Representación de los datos experimentales y el ajuste lineal.</p>
-      </div>
-      <span class="unit-tag">x = q · y = Δp/q</span>
-    </div>
-
-    <div class="chart-container">
-      <canvas id="jbg_chart"></canvas>
-    </div>
-  </div>
-
-</section>
-
-<!-- FUNDAMENTOS TEÓRICOS CORREGIDOS -->
-
-<section id="teoria" class="seccion">
-
-  <div class="page-intro">
-    <span class="eyebrow">CONSULTA ACADÉMICA</span>
-    <h2>Fundamentos teóricos</h2>
-    <p>
-      Desarrollo de los principios físicos y matemáticos empleados
-      para determinar el comportamiento de afluencia de un pozo.
-    </p>
-  </div>
-
-  <div class="panel theory">
-
-    <!-- INTRODUCCIÓN -->
-
-    <h3>Introducción: comportamiento de afluencia e IPR</h3>
-
-    <p>
-      La relación de comportamiento de afluencia, conocida como IPR
-      (Inflow Performance Relationship), describe la relación existente
-      entre el gasto de producción de un pozo y su presión de fondo fluyendo.
-      Esta relación permite evaluar la capacidad de un yacimiento para
-      suministrar fluidos hacia el pozo bajo diferentes condiciones de presión.
-    </p>
-
-    <p>
-      La curva IPR representa gráficamente el gasto de producción en función
-      de la presión de fondo fluyendo. Su construcción permite estimar el
-      potencial de producción, comparar condiciones de operación y analizar
-      el comportamiento del pozo.
-    </p>
-
-    <p>
-      En esta herramienta se presentan cinco procedimientos: flujo radial
-      estacionario, Vogel, Vogel generalizado, Standing y Jones, Blount y Glaze.
-      Cada uno utiliza diferentes fundamentos y requiere información específica.
-    </p>
-
-    <hr>
-
-    <!-- 1. FLUJO RADIAL -->
-
-    <h3>01. Flujo radial en régimen estacionario</h3>
-
-    <h4>Fundamento del método</h4>
-
-    <p>
-      El flujo radial estacionario se fundamenta en la ley de Darcy aplicada
-      al flujo de fluidos hacia un pozo. Se considera que el fluido se desplaza
-      desde el límite exterior del área de drene hacia el pozo, siguiendo
-      trayectorias aproximadamente radiales.
-    </p>
-
-    <p>
-      En el régimen estacionario se supone que la presión en los límites
-      del yacimiento permanece constante con respecto al tiempo. Por ello,
-      el gasto de producción se mantiene constante para una determinada
-      diferencia de presión y unas propiedades específicas del sistema.
-    </p>
-
-    <h4>Ecuación del índice de productividad</h4>
-
-    <div class="equation">
-      \[
-      J=\frac{0.00708\,kh}
-      {B_o\mu_o[\ln(r_e/r_w)+S]}
-      \]
-    </div>
-
-    <p>
-      Cuando se utilizan las unidades de campo indicadas, también puede
-      expresarse mediante la constante aproximada 141.2:
-    </p>
-
-    <div class="equation">
-      \[
-      J=\frac{kh}
-      {141.2B_o\mu_o[\ln(r_e/r_w)+S]}
-      \]
-    </div>
-
-    <p>
-      La ecuación permite obtener el índice de productividad del pozo,
-      que representa el gasto producido por cada unidad de diferencia
-      de presión entre el yacimiento y el fondo del pozo.
-    </p>
-
-    <h4>Ecuación de gasto</h4>
-
-    <div class="equation">
-      \[
-      q_o=J(p_e-p_{wf})
-      \]
-    </div>
-
-    <p>
-      Para obtener el gasto máximo teórico, se considera que la presión
-      de fondo fluyendo es igual a cero:
-    </p>
-
-    <div class="equation">
-      \[
-      q_{o\max}=Jp_e
-      \]
-    </div>
-
-    <h4>Significado de las variables</h4>
-
-    <ul>
-      <li><strong>J:</strong> índice de productividad, en bpd/psi.</li>
-      <li><strong>k:</strong> permeabilidad efectiva, en mD.</li>
-      <li><strong>h:</strong> espesor productor, en ft.</li>
-      <li><strong>Bo:</strong> factor volumétrico del aceite, en bbl/STB.</li>
-      <li><strong>μo:</strong> viscosidad del aceite, en cp.</li>
-      <li><strong>re:</strong> radio de drene, en ft.</li>
-      <li><strong>rw:</strong> radio del pozo, en ft.</li>
-      <li><strong>S:</strong> factor de daño, adimensional.</li>
-      <li><strong>pe:</strong> presión del yacimiento, en psi.</li>
-      <li><strong>pwf:</strong> presión de fondo fluyendo, en psi.</li>
-      <li><strong>qo:</strong> gasto de aceite, en bpd.</li>
-    </ul>
-
-    <h4>Procedimiento paso a paso</h4>
-
-    <ol>
-      <li>
-        Se introducen los parámetros del yacimiento: permeabilidad,
-        espesor, factor volumétrico y viscosidad del aceite.
-      </li>
-      <li>
-        Se proporcionan los radios de drene y del pozo, así como
-        el factor de daño.
-      </li>
-      <li>
-        Se calcula el término geométrico:
-        \(\ln(r_e/r_w)+S\).
-      </li>
-      <li>
-        Se sustituyen los parámetros en la ecuación de Darcy para
-        determinar el índice de productividad J.
-      </li>
-      <li>
-        Se calcula el gasto máximo utilizando la presión del yacimiento
-        y considerando una presión de fondo fluyendo igual a cero.
-      </li>
-      <li>
-        Se construye la curva IPR mediante diferentes valores de presión
-        de fondo fluyendo y el gasto correspondiente.
-      </li>
-    </ol>
-
-    <p>
-      <strong>Interpretación:</strong> un índice de productividad elevado
-      representa una mayor capacidad del pozo para producir por cada unidad
-      de abatimiento de presión. El factor de daño modifica la capacidad
-      de flujo: un daño positivo reduce la productividad, mientras que
-      un factor negativo representa una condición de estimulación.
-    </p>
-
-    <hr>
-
-    <!-- 2. VOGEL -->
-
-    <h3>02. Método de Vogel</h3>
-
-    <h4>Fundamento del método</h4>
-
-    <p>
-      El método de Vogel es una correlación empírica utilizada para describir
-      el comportamiento de afluencia en yacimientos de aceite saturado.
-      Su desarrollo considera el comportamiento no lineal del flujo cuando
-      existe liberación de gas dentro del yacimiento.
-    </p>
-
-    <p>
-      A diferencia del flujo radial estacionario, donde se establece una
-      relación lineal entre gasto y abatimiento de presión, el método de Vogel
-      representa una relación no lineal. Esto permite aproximar el
-      comportamiento de producción cuando la presión de fondo fluyendo
-      se encuentra por debajo de la presión de burbuja.
-    </p>
-
-    <h4>Ecuación de Vogel</h4>
-
-    <div class="equation">
-      \[
-      \frac{q_o}{q_{o\max}}=
-      1-0.2\left(\frac{p_{wf}}{p_R}\right)
-      -0.8\left(\frac{p_{wf}}{p_R}\right)^2
-      \]
-    </div>
-
-    <p>
-      Despejando el gasto de aceite:
-    </p>
-
-    <div class="equation">
-      \[
-      q_o=q_{o\max}
-      \left[
-      1-0.2\left(\frac{p_{wf}}{p_R}\right)
-      -0.8\left(\frac{p_{wf}}{p_R}\right)^2
-      \right]
-      \]
-    </div>
-
-    <p>
-      Para determinar el gasto máximo a partir de una prueba de producción,
-      se despeja:
-    </p>
-
-    <div class="equation">
-      \[
-      q_{o\max}=
-      \frac{q_o}
-      {1-0.2(p_{wf}/p_R)-0.8(p_{wf}/p_R)^2}
-      \]
-    </div>
-
-    <h4>Significado de las variables</h4>
-
-    <ul>
-      <li><strong>qo:</strong> gasto de aceite de la prueba, en bpd.</li>
-      <li><strong>qomax:</strong> gasto máximo teórico, en bpd.</li>
-      <li><strong>pwf:</strong> presión de fondo fluyendo, en psi.</li>
-      <li><strong>pR:</strong> presión media del yacimiento, en psi.</li>
-    </ul>
-
-    <h4>Procedimiento paso a paso</h4>
-
-    <ol>
-      <li>
-        Se obtiene el gasto de aceite correspondiente a una prueba
-        de producción.
-      </li>
-      <li>
-        Se identifica la presión de fondo fluyendo durante la prueba.
-      </li>
-      <li>
-        Se determina la presión media del yacimiento.
-      </li>
-      <li>
-        Se calcula la relación de presión \(p_{wf}/p_R\).
-      </li>
-      <li>
-        Se sustituye la relación de presión en la ecuación de Vogel.
-      </li>
-      <li>
-        Se despeja el gasto máximo teórico \(q_{o\max}\).
-      </li>
-      <li>
-        Se utilizan diferentes valores de presión de fondo fluyendo
-        para calcular sus respectivos gastos y construir la curva IPR.
-      </li>
-    </ol>
-
-    <p>
-      <strong>Interpretación:</strong> cuando la presión de fondo fluyendo
-      disminuye, el gasto de producción aumenta. El gasto máximo teórico
-      corresponde a la condición de presión de fondo fluyendo igual a cero.
-      La correlación debe utilizarse considerando las condiciones para
-      las cuales fue desarrollada.
-    </p>
-
-    <hr>
-
-    <!-- 3. VOGEL GENERALIZADO -->
-
-    <h3>03. Método de Vogel generalizado</h3>
-
-    <h4>Fundamento del método</h4>
-
-    <p>
-      El método de Vogel generalizado permite representar el comportamiento
-      de afluencia considerando tanto la región de flujo de una sola fase
-      como la región en la que existe flujo de dos fases.
-    </p>
-
-    <p>
-      Para aplicar el procedimiento se necesita conocer la presión media
-      del yacimiento, la presión de burbuja y las condiciones de la prueba
-      de producción. La presión de burbuja permite establecer el límite
-      entre las regiones de comportamiento.
-    </p>
-
-    <p>
-      El procedimiento se divide en dos casos, dependiendo de la relación
-      entre la presión de fondo fluyendo de la prueba y la presión de burbuja.
-    </p>
-
-    <h4>Definición de los casos</h4>
-
-    <div class="equation">
-      \[
-      \text{Caso A:}\quad p_{wf}\geq p_b
-      \]
-      \[
-      \text{Caso B:}\quad p_{wf}<p_b
-      \]
-    </div>
-
-    <h4>Variables utilizadas</h4>
-
-    <ul>
-      <li><strong>qo:</strong> gasto de aceite de la prueba, en bpd.</li>
-      <li><strong>J:</strong> índice de productividad de la región monofásica, en bpd/psi.</li>
-      <li><strong>pR:</strong> presión media del yacimiento, en psi.</li>
-      <li><strong>pwf:</strong> presión de fondo fluyendo, en psi.</li>
-      <li><strong>pb:</strong> presión de burbuja, en psi.</li>
-      <li><strong>qb:</strong> gasto correspondiente a la presión de burbuja, en bpd.</li>
-      <li><strong>qc:</strong> parámetro de gasto asociado con la región de dos fases, en bpd.</li>
-      <li><strong>qmax:</strong> gasto máximo teórico, en bpd.</li>
-    </ul>
-
-    <h4>Caso A: prueba con presión de fondo fluyendo mayor o igual a la presión de burbuja</h4>
-
-    <p>
-      Cuando la presión de fondo fluyendo de la prueba es igual o superior
-      a la presión de burbuja, se considera que la prueba se encuentra
-      en la región monofásica. En esta condición se calcula el índice
-      de productividad mediante la relación lineal:
-    </p>
-
-    <div class="equation">
-      \[
-      J=\frac{q_o}{p_R-p_{wf}}
-      \]
-    </div>
-
-    <p>
-      Una vez obtenido J, se calcula el gasto correspondiente a la presión
-      de burbuja:
-    </p>
-
-    <div class="equation">
-      \[
-      q_b=J(p_R-p_b)
-      \]
-    </div>
-
-    <p>
-      Posteriormente se determina el parámetro qc:
-    </p>
-
-    <div class="equation">
-      \[
-      q_c=\frac{Jp_b}{1.8}
-      \]
-    </div>
-
-    <p>
-      Finalmente, se obtiene el gasto máximo:
-    </p>
-
-    <div class="equation">
-      \[
-      q_{o\max}=q_b+q_c
-      \]
-    </div>
-
-    <h4>Caso B: prueba con presión de fondo fluyendo menor que la presión de burbuja</h4>
-
-    <p>
-      Cuando la presión de fondo fluyendo de la prueba es menor que
-      la presión de burbuja, existe una región de flujo de dos fases.
-      En este caso se utiliza la expresión de Vogel para representar
-      el comportamiento por debajo de la presión de burbuja.
-    </p>
-
-    <p>
-      Primero se define el término de Vogel:
-    </p>
-
-    <div class="equation">
-      \[
-      F=1-0.2\left(\frac{p_{wf}}{p_b}\right)
-      -0.8\left(\frac{p_{wf}}{p_b}\right)^2
-      \]
-    </div>
-
-    <p>
-      Con este término se calcula el índice de productividad:
-    </p>
-
-    <div class="equation">
-      \[
-      J=
-      \frac{q_o}
-      {(p_R-p_b)+\left(\frac{p_b}{1.8}\right)F}
-      \]
-    </div>
-
-    <p>
-      Después se calculan los parámetros de gasto:
-    </p>
-
-    <div class="equation">
-      \[
-      q_b=J(p_R-p_b)
-      \]
-      \[
-      q_c=\frac{Jp_b}{1.8}
-      \]
-    </div>
-
-    <p>
-      El gasto máximo se determina mediante:
-    </p>
-
-    <div class="equation">
-      \[
-      q_{o\max}=q_b+q_c
-      \]
-    </div>
-
-    <h4>Ecuación para construir la curva IPR</h4>
-
-    <p>
-      Para la región monofásica, cuando la presión de fondo fluyendo
-      es igual o superior a la presión de burbuja:
-    </p>
-
-    <div class="equation">
-      \[
-      q_o=J(p_R-p_{wf})
-      \]
-    </div>
-
-    <p>
-      Para la región de dos fases, cuando la presión de fondo fluyendo
-      es menor que la presión de burbuja:
-    </p>
-
-    <div class="equation">
-      \[
-      q_o=q_b+q_c
-      \left[
-      1-0.2\left(\frac{p_{wf}}{p_b}\right)
-      -0.8\left(\frac{p_{wf}}{p_b}\right)^2
-      \right]
-      \]
-    </div>
-
-    <h4>Procedimiento paso a paso</h4>
-
-    <ol>
-      <li>
-        Se introducen el gasto de prueba, la presión de fondo fluyendo,
-        la presión media del yacimiento y la presión de burbuja.
-      </li>
-      <li>
-        Se compara la presión de fondo fluyendo de la prueba con la
-        presión de burbuja.
-      </li>
-      <li>
-        Si \(p_{wf}\geq p_b\), se selecciona el Caso A y se calcula J
-        mediante la relación de flujo monofásico.
-      </li>
-      <li>
-        Si \(p_{wf}<p_b\), se selecciona el Caso B y se calcula el término
-        F de Vogel para determinar J.
-      </li>
-      <li>
-        Se calcula el gasto a la presión de burbuja, qb.
-      </li>
-      <li>
-        Se calcula el parámetro qc.
-      </li>
-      <li>
-        Se suman qb y qc para obtener el gasto máximo teórico.
-      </li>
-      <li>
-        Se construye la curva IPR utilizando la ecuación correspondiente
-        a cada región de presión.
-      </li>
-    </ol>
-
-    <p>
-      <strong>Interpretación:</strong> este método permite representar
-      la transición entre el comportamiento monofásico y bifásico.
-      La curva debe mantener continuidad en la presión de burbuja,
-      de manera que el gasto calculado desde ambas regiones coincida
-      en ese punto.
-    </p>
-
-    <hr>
-
-    <!-- 4. STANDING -->
-
-    <h3>04. Método de Standing</h3>
-
-    <h4>Fundamento del método</h4>
-
-    <p>
-      El método de Standing incorpora el concepto de eficiencia de flujo
-      para evaluar el comportamiento de afluencia de un pozo. Este parámetro
-      permite representar el efecto de las condiciones de flujo alrededor
-      del pozo y su influencia en la capacidad de producción.
-    </p>
-
-    <p>
-      La eficiencia de flujo compara el comportamiento real del pozo
-      con el comportamiento ideal. Una eficiencia igual a uno representa
-      la condición de referencia; una eficiencia menor que uno indica
-      una condición de menor capacidad de flujo, mientras que una eficiencia
-      superior a uno representa una condición de mayor capacidad.
-    </p>
-
-    <h4>Presión de fondo fluyendo equivalente</h4>
-
-    <p>
-      El primer paso consiste en calcular la presión equivalente:
-    </p>
-
-    <div class="equation">
-      \[
-      p'_{wf}=p_R-(p_R-p_{wf})EF
-      \]
-    </div>
-
-    <p>
-      Esta expresión permite relacionar la presión de fondo fluyendo
-      con la eficiencia de flujo.
-    </p>
-
-    <h4>Ecuación de Standing</h4>
-
-    <div class="equation">
-      \[
-      q_o=q_{o(\max,EF=1)}
-      \left[
-      1.8EF\left(1-\frac{p_{wf}}{p_R}\right)
-      -0.8EF^2\left(1-\frac{p_{wf}}{p_R}\right)^2
-      \right]
-      \]
-    </div>
-
-    <p>
-      La ecuación anterior permite calcular el gasto para una determinada
-      presión de fondo fluyendo y una eficiencia de flujo conocida.
-    </p>
-
-    <p>
-      El potencial de referencia se obtiene con la condición
-      \(EF=1\), utilizando la relación de Vogel:
-    </p>
-
-    <div class="equation">
-      \[
-      q_{o(\max,EF=1)}=
-      \frac{q_o}
-      {1-0.2(p'_{wf}/p_R)-0.8(p'_{wf}/p_R)^2}
-      \]
-    </div>
-
-    <p>
-      Para la estimación del gasto máximo con eficiencia de flujo,
-      se evalúa la ecuación de Standing en la condición de
-      \(p_{wf}=0\):
-    </p>
-
-    <div class="equation">
-      \[
-      q_{o\max,EF}=
-      q_{o(\max,EF=1)}
-      (1.8EF-0.8EF^2)
-      \]
-    </div>
-
-    <h4>Significado de las variables</h4>
-
-    <ul>
-      <li><strong>EF:</strong> eficiencia de flujo, adimensional.</li>
-      <li><strong>pR:</strong> presión media del yacimiento, en psi.</li>
-      <li><strong>pwf:</strong> presión de fondo fluyendo, en psi.</li>
-      <li><strong>p'wf:</strong> presión equivalente, en psi.</li>
-      <li><strong>qo:</strong> gasto de aceite, en bpd.</li>
-      <li><strong>qomax:</strong> gasto máximo, en bpd.</li>
-    </ul>
-
-    <h4>Procedimiento paso a paso</h4>
-
-    <ol>
-      <li>
-        Se introducen el gasto de producción, la presión de fondo fluyendo
-        y la presión media del yacimiento.
-      </li>
-      <li>
-        Se establece la eficiencia de flujo del pozo.
-      </li>
-      <li>
-        Se calcula la presión equivalente utilizando la ecuación
-        de Standing.
-      </li>
-      <li>
-        Se utiliza la relación de Vogel para determinar el potencial
-        de referencia correspondiente a una eficiencia de flujo igual a uno.
-      </li>
-      <li>
-        Se incorpora la eficiencia de flujo en la ecuación de Standing.
-      </li>
-      <li>
-        Se calcula el gasto máximo para la eficiencia considerada,
-        evaluando la condición de presión de fondo fluyendo igual a cero.
-      </li>
-      <li>
-        Se generan diferentes valores de gasto para construir
-        la curva IPR.
-      </li>
-    </ol>
-
-    <p>
-      <strong>Interpretación:</strong> la eficiencia de flujo modifica
-      la capacidad de producción del pozo. Cuando EF es menor que uno,
-      el pozo presenta una reducción de su capacidad respecto a la
-      condición de referencia. Cuando EF es mayor que uno, la capacidad
-      puede ser superior a la de referencia.
-    </p>
-
-    <hr>
-
-    <!-- 5. JBG -->
-
-    <h3>05. Método de Jones, Blount y Glaze</h3>
-
-    <h4>Fundamento del método</h4>
-
-    <p>
-      El método de Jones, Blount y Glaze se utiliza para analizar
-      el comportamiento de afluencia mediante una relación entre
-      el abatimiento de presión y el gasto de producción.
-    </p>
-
-    <p>
-      Su principal característica es que considera dos componentes
-      de caída de presión: una asociada con el flujo laminar y otra
-      relacionada con los efectos inerciales o turbulentos.
-    </p>
-
-    <p>
-      La ecuación permite identificar cómo aumentan las pérdidas
-      de presión cuando se incrementa el gasto de producción.
-      Para ello se utilizan diferentes pruebas de gasto y presión.
-    </p>
-
-    <h4>Ecuación de Jones, Blount y Glaze</h4>
-
-    <div class="equation">
-      \[
-      p_{ws}-p_{wf}=aq_o^2+bq_o
-      \]
-    </div>
-
-    <p>
-      Donde el abatimiento de presión se define como:
-    </p>
-
-    <div class="equation">
-      \[
-      \Delta p=p_{ws}-p_{wf}
-      \]
-    </div>
-
-    <p>
-      Dividiendo la ecuación entre el gasto:
-    </p>
-
-    <div class="equation">
-      \[
-      \frac{\Delta p}{q_o}=aq_o+b
-      \]
-    </div>
-
-    <p>
-      Esta última expresión corresponde a una ecuación lineal:
-    </p>
-
-    <div class="equation">
-      \[
-      y=ax+b
-      \]
-    </div>
-
-    <p>
-      Por lo tanto:
-    </p>
-
-    <ul>
-      <li><strong>x:</strong> gasto de producción, qo.</li>
-      <li><strong>y:</strong> relación entre abatimiento y gasto, Δp/qo.</li>
-      <li><strong>a:</strong> pendiente de la recta.</li>
-      <li><strong>b:</strong> ordenada al origen.</li>
-    </ul>
-
-    <h4>Obtención de los coeficientes mediante regresión lineal</h4>
-
-    <p>
-      Para obtener los coeficientes a y b se utilizan los datos
-      experimentales de las pruebas de producción.
-    </p>
-
-    <p>
-      Primero se calcula el abatimiento de presión para cada prueba:
-    </p>
-
-    <div class="equation">
-      \[
-      \Delta p_i=p_{ws}-p_{wf,i}
-      \]
-    </div>
-
-    <p>
-      Después se calcula la relación entre abatimiento y gasto:
-    </p>
-
-    <div class="equation">
-      \[
-      y_i=\frac{\Delta p_i}{q_i}
-      \]
-    </div>
-
-    <p>
-      Con los pares de datos \((q_i,y_i)\) se realiza un ajuste
-      lineal para obtener la pendiente a y la ordenada b.
-    </p>
-
-    <h4>Cálculo del gasto máximo</h4>
-
-    <p>
-      El gasto máximo se obtiene cuando la presión de fondo fluyendo
-      es igual a cero. A partir de la ecuación original:
-    </p>
-
-    <div class="equation">
-      \[
-      p_{ws}=aq_{o\max}^2+bq_{o\max}
-      \]
-    </div>
-
-    <p>
-      Resolviendo la ecuación cuadrática:
-    </p>
-
-    <div class="equation">
-      \[
-      q_{o\max}=
-      \frac{-b+\sqrt{b^2+4ap_{ws}}}{2a}
-      \]
-    </div>
-
-    <p>
-      Se selecciona la raíz físicamente válida, correspondiente
-      a un gasto positivo.
-    </p>
-
-    <h4>Cálculo del parámetro b'</h4>
-
-    <div class="equation">
-      \[
-      b'=b+aq_{o\max}
-      \]
-    </div>
-
-    <p>
-      Este parámetro permite relacionar la contribución de los
-      coeficientes de la ecuación con el gasto máximo calculado.
-    </p>
-
-    <h4>Significado de las variables</h4>
-
-    <ul>
-      <li><strong>pws:</strong> presión estática del yacimiento, en psi.</li>
-      <li><strong>pwf:</strong> presión de fondo fluyendo, en psi.</li>
-      <li><strong>Δp:</strong> abatimiento de presión, en psi.</li>
-      <li><strong>qo:</strong> gasto de producción, en bpd.</li>
-      <li><strong>a:</strong> coeficiente asociado con el término cuadrático.</li>
-      <li><strong>b:</strong> coeficiente asociado con el término lineal.</li>
-      <li><strong>b':</strong> parámetro calculado a partir de a, b y qomax.</li>
-      <li><strong>qomax:</strong> gasto máximo teórico, en bpd.</li>
-    </ul>
-
-    <h4>Procedimiento paso a paso</h4>
-
-    <ol>
-      <li>
-        Se introduce la presión estática del yacimiento.
-      </li>
-      <li>
-        Se capturan los datos de las pruebas de producción:
-        gasto y presión de fondo fluyendo.
-      </li>
-      <li>
-        Se calcula el abatimiento de presión para cada prueba.
-      </li>
-      <li>
-        Se divide el abatimiento de presión entre el gasto
-        correspondiente para obtener Δp/q.
-      </li>
-      <li>
-        Se construye la gráfica de Δp/q contra q.
-      </li>
-      <li>
-        Se realiza una regresión lineal para determinar
-        los coeficientes a y b.
-      </li>
-      <li>
-        Se sustituyen los coeficientes en la ecuación cuadrática
-        para obtener el gasto máximo.
-      </li>
-      <li>
-        Se calcula el parámetro b'.
-      </li>
-      <li>
-        Se utiliza la ecuación original para representar
-        el comportamiento de afluencia del pozo.
-      </li>
-    </ol>
-
-    <p>
-      <strong>Interpretación:</strong> el coeficiente b representa
-      la contribución del término lineal, asociado con el comportamiento
-      de flujo laminar. El coeficiente a representa la contribución
-      del término cuadrático, asociado con las pérdidas adicionales
-      que aumentan con el gasto. Ambos parámetros permiten evaluar
-      las pérdidas de presión y el comportamiento de producción.
-    </p>
-
-    <hr>
-
-    <!-- COMPARACIÓN -->
-
-    <h3>Comparación general de los métodos</h3>
-
-    <p>
-      Aunque los cinco procedimientos permiten evaluar el comportamiento
-      de afluencia, sus fundamentos y aplicaciones son diferentes.
-      La selección depende de la información disponible y de las
-      condiciones del yacimiento.
-    </p>
-
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Método</th>
-            <th>Fundamento</th>
-            <th>Información principal</th>
-            <th>Resultado</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Flujo radial</td>
-            <td>Ley de Darcy</td>
-            <td>Propiedades del yacimiento y geometría</td>
-            <td>Índice de productividad y gasto máximo</td>
-          </tr>
-          <tr>
-            <td>Vogel</td>
-            <td>Correlación empírica</td>
-            <td>Gasto, presión de fondo y presión del yacimiento</td>
-            <td>Gasto máximo y curva IPR</td>
-          </tr>
-          <tr>
-            <td>Vogel generalizado</td>
-            <td>Flujo monofásico y bifásico</td>
-            <td>Gasto, presión de fondo, presión del yacimiento y presión de burbuja</td>
-            <td>Índice de productividad, qb, qc y gasto máximo</td>
-          </tr>
-          <tr>
-            <td>Standing</td>
-            <td>Correlación de Vogel y eficiencia de flujo</td>
-            <td>Gasto, presiones y eficiencia de flujo</td>
-            <td>Presión equivalente y potencial de producción</td>
-          </tr>
-          <tr>
-            <td>Jones, Blount y Glaze</td>
-            <td>Regresión lineal y término cuadrático</td>
-            <td>Presión estática y varias pruebas de producción</td>
-            <td>Coeficientes a y b, gasto máximo y parámetro b'</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <h3>Consideraciones generales</h3>
-
-    <ul>
-      <li>
-        Los resultados dependen de la calidad y consistencia de los datos
-        introducidos.
-      </li>
-      <li>
-        Las presiones deben utilizar las mismas unidades y corresponder
-        a las condiciones del mismo yacimiento.
-      </li>
-      <li>
-        Los gastos deben expresarse en unidades consistentes.
-      </li>
-      <li>
-        Las correlaciones empíricas deben aplicarse dentro de sus
-        condiciones de validez.
-      </li>
-      <li>
-        El gasto máximo representa una estimación teórica y no necesariamente
-        corresponde a un gasto operativo recomendable.
-      </li>
-    </ul>
-
-  </div>
-
-</section>
-
-<!-- EJEMPLOS -->
-
-<section id="ejemplos" class="seccion">
-
-  <div class="page-intro">
-    <span class="eyebrow">APLICACIÓN PRÁCTICA</span>
-    <h2>Ejemplos de cálculo</h2>
-    <p>
-      Acceso a ejercicios de referencia para probar
-      los métodos de la herramienta.
-    </p>
-  </div>
-
-  <div class="method-grid">
-
-    <article class="method-card">
-      <span class="method-number">01</span>
-      <h3>Flujo radial</h3>
-      <p>Datos de permeabilidad, espesor, viscosidad, factor volumétrico y geometría del pozo.</p>
-      <button class="btn btn-primary" data-go="radial">Abrir calculadora</button>
-    </article>
-
-    <article class="method-card">
-      <span class="method-number">02</span>
-      <h3>Vogel</h3>
-      <p>Ejemplo de referencia: q = 650 bpd, pwf = 2000 psi y pR = 2500 psi.</p>
-      <button class="btn btn-primary" data-go="vogel">Abrir calculadora</button>
-    </article>
-
-    <article class="method-card">
-      <span class="method-number">03</span>
-      <h3>Vogel generalizado</h3>
-      <p>Ejercicios de acuerdo con la presión de burbuja y las condiciones de la prueba.</p>
-      <button class="btn btn-primary" data-go="generalizado">Abrir calculadora</button>
-    </article>
-
-    <article class="method-card">
-      <span class="method-number">04</span>
-      <h3>Standing</h3>
-      <p>Ejemplo de referencia: q = 800 bpd, pwf = 2000 psi, pR = 3000 psi y EF = 0.6.</p>
-      <button class="btn btn-primary" data-go="standing">Abrir calculadora</button>
-    </article>
-
-    <article class="method-card">
-      <span class="method-number">05</span>
-      <h3>JBG</h3>
-      <p>Pruebas de producción con pws = 4500 psi y cuatro pares de gasto-presión.</p>
-      <button class="btn btn-primary" data-go="jbg">Abrir calculadora</button>
-    </article>
-
-  </div>
-
-</section>
-
-</main>
-
-<footer>
-  <div class="footer-brand">UNAM · FACULTAD DE INGENIERÍA</div>
-  <p>Ingeniería Petrolera | Productividad de Pozos</p>
-  <p>Elaborado por: Carlos Eduardo Salinas Anaya</p>
-  <small>Herramienta académica de cálculo y análisis de afluencia</small>
-</footer>
-
-</body>
-</html>
+ 
+        <h4>Procedimiento
